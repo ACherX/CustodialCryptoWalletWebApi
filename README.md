@@ -1,6 +1,7 @@
 Custodial Crypto Wallet Web API (ASP.NET Core 8)
 
 Description
+
 A simple backend for a custodial cryptocurrency wallet built with ASP.NET Core Web API (.NET 8). Implemented operations: create user, get balance, deposit, and withdraw funds. Data is stored in PostgreSQL using EF Core.
 
 Requirements
@@ -64,6 +65,16 @@ By default, the following services will start:
 Stop and clean up resources:
 ```
 docker compose down -v
+```
+
+Run tests inside a container:
+```
+docker compose run --build --no-deps --rm server dotnet test /source/CustodialCryptoWalletWebApi.Tests
+```
+
+Automatically update services as you edit and save your code:
+```
+docker compose watch
 ```
 
 API endpoints
