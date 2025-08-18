@@ -10,12 +10,10 @@ namespace CustodialCryptoWalletWebApi.Api.Controllers;
 public sealed class UsersController : ControllerBase
 {
     private readonly IUserService userService;
-    private readonly ILogger<UsersController> logger;
 
     public UsersController(IUserService userService, ILogger<UsersController> logger)
     {
         this.userService = userService;
-        this.logger = logger;
     }
 
     [HttpPost]

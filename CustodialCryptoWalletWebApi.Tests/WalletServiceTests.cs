@@ -13,23 +13,23 @@ public sealed class WalletServiceTests
 {
     private sealed class InMemoryUserRepository : IUserRepository
     {
-        private readonly Dictionary<Guid, User> _users = new();
+        private readonly Dictionary<Guid, User> users = new();
 
         public Task AddAsync(User user, CancellationToken cancellationToken = default)
         {
-            _users[user.Id] = user;
+            this.users[user.Id] = user;
             return Task.CompletedTask;
         }
 
         public Task<User?> GetByEmailAsync(string email, CancellationToken cancellationToken = default)
         {
-            var user = _users.Values.FirstOrDefault(u => u.Email.Equals(email, StringComparison.OrdinalIgnoreCase));
+            var user = this.users.Values.FirstOrDefault(u => u.Email.Equals(email, StringComparison.OrdinalIgnoreCase));
             return Task.FromResult(user);
         }
 
         public Task<User?> GetByIdAsync(Guid userId, CancellationToken cancellationToken = default)
         {
-            _users.TryGetValue(userId, out var user);
+            this.users.TryGetValue(userId, out var user);
             return Task.FromResult(user);
         }
     }

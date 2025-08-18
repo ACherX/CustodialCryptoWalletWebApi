@@ -15,7 +15,6 @@ namespace CustodialCryptoWalletWebApi.Infrastructure.Persistence.Migrations
     {
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
-#pragma warning disable 612, 618
             modelBuilder
                 .HasAnnotation("ProductVersion", "8.0.8")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
@@ -98,7 +97,6 @@ namespace CustodialCryptoWalletWebApi.Infrastructure.Persistence.Migrations
                 {
                     b.Navigation("Transactions");
                 });
-#pragma warning restore 612, 618
         }
     }
 }
